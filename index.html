@@ -59,6 +59,7 @@
           </a>
         </div>
         <p class="note">Apple silicon. macOS 14 or newer. Windows 10 or newer.</p>
+        <p class="winhelp" id="winhelp">Windows may say it&rsquo;s not trusted because Doodle is new. In your browser, choose <b>Keep</b>. Then click <b>More info</b> &rarr; <b>Run anyway</b>.</p>
       </section>
       <section class="sheet split">
         <h2>One chat can’t be a team.</h2>
@@ -198,6 +199,18 @@
       lock();
 
       document.querySelector("#skip").addEventListener("click", release);
+
+      const winhelp = document.querySelector("#winhelp");
+      const isWindows =
+        /Windows/i.test(navigator.userAgentData?.platform || "") ||
+        /Windows/i.test(navigator.userAgent);
+      if (isWindows) winhelp.classList.add("windows");
+      document.querySelectorAll('a[href="Doodle-Setup.exe"]').forEach((link) => {
+        link.addEventListener("click", () => {
+          winhelp.classList.add("windows", "flash");
+          window.setTimeout(() => winhelp.classList.remove("flash"), 6000);
+        });
+      });
 
       const stop = (event) => {
         if (!document.body.classList.contains("cutscene")) return;

@@ -91,6 +91,30 @@ footer nav { display: flex; gap: 18px; }
   color: #9b90a6;
   font-size: 15px;
 }
+.hero .winhelp {
+  margin: 10px auto 0;
+  max-width: 34em;
+  color: #9b90a6;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  padding: 6px 12px;
+  border-radius: 12px;
+  transition: background 0.3s, color 0.3s;
+}
+.hero .winhelp b { font-weight: 680; color: #cbbfd0; }
+.hero .winhelp.windows {
+  color: #f4efe6;
+  font-size: 15px;
+  background: #221c2e;
+  border: 1px solid #3a3348;
+  padding: 10px 14px;
+}
+.hero .winhelp.windows b { color: #f3c9d4; }
+.hero .winhelp.flash {
+  background: #3a2f4a;
+  box-shadow: 0 0 0 3px #e2b15a55;
+}
 figure { margin: 8px 0 56px; }
 figure.film {
   width: 100vw;
