@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Noor’s cake</title>
+    <style>
+      :root { color: #3d2a22; background: #fff1e4; font: 17px/1.4 "Iowan Old Style", Palatino, serif; }
+      body { margin: 0; }
+      main { width: min(420px, 100%); margin: auto; padding: 28px 22px 40px; }
+      svg { display: block; width: 150px; margin: 0 auto 4px; }
+      h1 { text-align: center; font-size: 40px; line-height: 0.95; margin: 0; letter-spacing: -0.04em; }
+      .wish { text-align: center; margin: 10px 0 18px; color: #8a5344; }
+      form { display: flex; gap: 8px; }
+      input, button { font: inherit; border: 0; border-radius: 16px; padding: 12px 14px; }
+      input { flex: 1; background: #fff; }
+      button { background: #e07a5f; color: #fff8f4; cursor: pointer; font-weight: 700; }
+      ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+      li { background: #ffe0cf; border-radius: 12px; padding: 8px 12px; }
+      :focus-visible { outline: 3px solid #3d2a22; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 150 100" aria-hidden="true">
+        <rect x="35" y="48" width="80" height="36" rx="8" fill="#f2b8a0" />
+        <rect x="42" y="34" width="66" height="22" rx="8" fill="#fff" />
+        <rect x="70" y="16" width="4" height="18" fill="#e07a5f" />
+        <circle cx="72" cy="14" r="5" fill="#f2c14e" />
+        <circle cx="58" cy="42" r="3" fill="#e07a5f" />
+        <circle cx="86" cy="42" r="3" fill="#7dbb4a" />
+      </svg>
+      <h1>Happy birthday, Noor</h1>
+      <p class="wish">One cake. Plenty of seats.</p>
+      <form>
+        <input name="guest" placeholder="Add a guest" aria-label="Guest name" required />
+        <button>Add</button>
+      </form>
+      <ul id="guests">
+        <li>Noor</li>
+        <li>Sam</li>
+      </ul>
+    </main>
+    <script>
+      document.querySelector("form").onsubmit = (event) => {
+        event.preventDefault();
+        const name = new FormData(event.target).get("guest").toString().trim();
+        if (!name) return;
+        const row = document.createElement("li");
+        row.textContent = name;
+        document.querySelector("#guests").append(row);
+        event.target.reset();
+      };
+    </script>
+  </body>
+</html>

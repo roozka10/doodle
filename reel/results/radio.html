@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Miso FM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@550;650&family=Outfit:wght@440;600&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; overflow: hidden; }
+      body {
+        width: 1280px; height: 720px;
+        font-family: Outfit, sans-serif;
+        color: #3a2430;
+        background:
+          radial-gradient(700px 280px at 50% 100%, #ffd0e0, transparent 70%),
+          #f6d5e0;
+      }
+      main { height: 720px; display: grid; grid-template-columns: 300px 1fr 280px; gap: 18px; padding: 28px 32px 24px; align-items: center; }
+      .songs, .who { background: #fff8fb; border-radius: 24px; padding: 16px 16px 8px; }
+      h2 { font-family: Fredoka, sans-serif; margin: 0 0 8px; font-size: 26px; }
+      .now { margin: 0 0 8px; color: #a14b6a; }
+      ol, ul { list-style: none; margin: 0; padding: 0; }
+      li { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-top: 1px solid #f3d5e0; }
+      .on { background: #ffe0ea; margin: 0 -8px; padding: 9px 8px; border-radius: 10px; border: 0; }
+      .set { display: grid; justify-items: center; gap: 16px; }
+      .box {
+        width: 460px; background: #f2b7c8; border-radius: 64px 64px 48px 48px;
+        padding: 36px 32px 28px; position: relative;
+        box-shadow: 0 22px 0 #e08aa6;
+      }
+      .ear { position: absolute; top: -36px; width: 72px; height: 64px; background: #f2b7c8; border-radius: 40px 40px 12px 12px; }
+      .l { left: 70px; transform: rotate(-14deg); }
+      .r { right: 70px; transform: rotate(14deg); }
+      .screen { background: #2a1420; color: #ffd6e4; border-radius: 18px; padding: 18px 20px; }
+      .screen b { font-family: Fredoka, sans-serif; font-size: 40px; display: block; }
+      .dial { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; }
+      .grille { display: flex; gap: 7px; }
+      .grille span { width: 10px; height: 42px; border-radius: 8px; background: #c46b86; }
+      .knob { width: 84px; height: 84px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 10px #e7a3b8; position: relative; }
+      .knob i { position: absolute; left: 36px; top: 12px; width: 10px; height: 22px; border-radius: 5px; background: #2a1420; }
+      .cats { display: flex; gap: 10px; }
+      .cats span { background: #fff; border-radius: 999px; padding: 6px 10px; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="songs">
+        <h2>Songs</h2>
+        <p class="now">On the air</p>
+        <ol>
+          <li class="on"><b>Purr</b><span>2:14</span></li>
+          <li><b>The box song</b><span>1:48</span></li>
+          <li><b>Fish</b><span>3:02</span></li>
+          <li><b>Night windows</b><span>2:40</span></li>
+          <li><b>Warm lap</b><span>1:56</span></li>
+        </ol>
+      </section>
+      <section class="set">
+        <div class="box">
+          <div class="ear l"></div>
+          <div class="ear r"></div>
+          <div class="screen"><span>Miso FM</span><b>Purr</b></div>
+          <div class="dial">
+            <div class="grille"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="knob"><i></i></div>
+          </div>
+        </div>
+        <div class="cats">
+          <span>Miso</span><span>Pip</span><span>Nori</span><span>Bean</span><span>Lolo</span>
+        </div>
+      </section>
+      <section class="who">
+        <h2>Listening</h2>
+        <ul>
+          <li><b>Miso</b><span>the host</span></li>
+          <li><b>Pip</b><span>just joined</span></li>
+          <li><b>Nori</b><span>in the box</span></li>
+          <li><b>Bean</b><span>asleep</span></li>
+          <li><b>Lolo</b><span>paws on the dial</span></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

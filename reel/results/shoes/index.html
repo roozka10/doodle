@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Upper — American shoes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@560;700&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 100%; height: 100%; background: #090909; color: #f3f0e8; font-family: Outfit, sans-serif; }
+      body { height: 100dvh; display: grid; grid-template-rows: 56px minmax(0, 1fr) 108px; overflow: hidden; }
+      header, .strip { display: flex; align-items: center; min-width: 0; }
+      header { justify-content: space-between; gap: 16px; padding: 0 22px; border-bottom: 1px solid #ffffff14; }
+      .mark { font-family: Syne, sans-serif; font-size: 22px; letter-spacing: -0.05em; }
+      header span { color: #9a958c; }
+      #bag { border: 0; background: #f3f0e8; color: #111; border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 600; }
+      .floor { display: grid; grid-template-columns: 200px minmax(0, 1fr) 280px; min-height: 0; min-width: 0; }
+      nav { border-right: 1px solid #ffffff14; overflow: auto; padding: 14px 0; }
+      nav button {
+        display: flex; width: 100%; justify-content: space-between; gap: 8px;
+        background: transparent; color: inherit; border: 0; text-align: left;
+        padding: 7px 18px; font: inherit; cursor: pointer;
+      }
+      nav button.on { background: #ffffff10; }
+      nav button i { color: #8d887e; font-style: normal; }
+      nav button.stock { color: #fff; }
+      .hero { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #101010; }
+      .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 58%; display: block; transition: opacity 0.35s ease; }
+      .buy { border-left: 1px solid #ffffff14; padding: 28px 24px; display: flex; flex-direction: column; }
+      .buy p { margin: 0; color: #b7b1a6; }
+      .buy h1 { font-family: Syne, sans-serif; font-size: 40px; line-height: 0.95; letter-spacing: -0.045em; margin: 8px 0 12px; }
+      .price { font-family: Syne, sans-serif; font-size: 32px; color: #fff; margin: 8px 0 18px; }
+      #add, .sizes button {
+        font: inherit; border: 0; cursor: pointer;
+      }
+      .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+      .sizes button { background: transparent; color: #f3f0e8; border: 1px solid #ffffff2a; border-radius: 999px; padding: 6px 10px; }
+      .sizes button.on { background: #f3f0e8; color: #111; }
+      #add { margin-top: auto; background: #f3f0e8; color: #111; border-radius: 999px; padding: 14px 16px; font-weight: 650; }
+      #add.added { background: #d6ff4a; }
+      .strip { gap: 8px; padding: 10px 14px; overflow: auto; border-top: 1px solid #ffffff14; }
+      .strip button { border: 0; padding: 0; background: #161616; border-radius: 12px; overflow: hidden; cursor: pointer; flex: 0 0 120px; height: 84px; }
+      .strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .strip button.on { outline: 2px solid #f3f0e8; }
+      .cursor {
+        position: fixed; z-index: 5; width: 18px; height: 18px; margin: -4px 0 0 -4px;
+        border-radius: 50%; background: #fff; pointer-events: none;
+        transition: left 0.7s ease, top 0.7s ease, transform 0.15s ease;
+      }
+      .cursor.down { transform: scale(0.7); }
+      @media (prefers-reduced-motion: reduce) {
+        .hero img, .cursor { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="mark">Upper</div>
+      <span>Shoes from American brands</span>
+      <button id="bag" type="button">Bag 0</button>
+    </header>
+    <div class="floor">
+      <nav id="book" aria-label="Brand book"></nav>
+      <div class="hero"><img id="photo" alt="" /></div>
+      <aside class="buy">
+        <p id="brand"></p>
+        <h1 id="name"></h1>
+        <p id="color"></p>
+        <div class="price" id="price"></div>
+        <div class="sizes" id="sizes"></div>
+        <button id="add" type="button">Add to bag</button>
+      </aside>
+    </div>
+    <div class="strip" id="strip"></div>
+    <div class="cursor" id="cursor" hidden></div>
+    <script>
+      const shoes = [
+        { brand: "Nike", name: "Free Flyknit", price: 130, img: "nike.jpg", color: "University red" },
+        { brand: "Nike", name: "SuperRep", price: 120, img: "court.jpg", color: "Volt" },
+        { brand: "Nike", name: "Air Force", price: 140, img: "runner.jpg", color: "Pastel" },
+        { brand: "Nike", name: "Air Force Field", price: 160, img: "trail.jpg", color: "Wheat" },
+        { brand: "New Balance", name: "247", price: 110, img: "newbalance.jpg", color: "Olive" },
+        { brand: "Converse", name: "Chuck 70", price: 80, img: "converse.jpg", color: "Black" },
+        { brand: "Vans", name: "Old Skool", price: 75, img: "vans.jpg", color: "Burgundy" },
+        { brand: "Timberland", name: "6-inch boot", price: 198, img: "boots.jpg", color: "Wheat" },
+      ];
+      const book = [
+        ["Nike", 75], ["New Balance", 80], ["Converse", 65], ["Vans", 60], ["Timberland", 150],
+        ["Skechers", 70], ["Allbirds", 98], ["Brooks", 130], ["Hoka", 145], ["Cole Haan", 160],
+        ["Steve Madden", 99], ["Keds", 55], ["Sperry", 90], ["Keen", 120], ["UGG", 140],
+        ["Crocs", 50], ["Under Armour", 90], ["Red Wing", 320], ["Allen Edmonds", 395], ["Johnston & Murphy", 180],
+      ];
+      const stock = new Set(shoes.map((shoe) => shoe.brand));
+      let current = 0;
+      let brand = "All";
+      let bag = 0;
+      let size = "9";
+      const photo = document.querySelector("#photo");
+      const strip = document.querySelector("#strip");
+      const bookEl = document.querySelector("#book");
+
+      function money(n) { return "$" + n; }
+      function visible() {
+        return shoes.filter((shoe) => brand === "All" || shoe.brand === brand);
+      }
+      function show(index) {
+        current = index;
+        const shoe = shoes[index];
+        photo.style.opacity = 0;
+        photo.src = shoe.img;
+        photo.alt = shoe.brand + " " + shoe.name;
+        photo.onload = () => { photo.style.opacity = 1; };
+        document.querySelector("#brand").textContent = shoe.brand;
+        document.querySelector("#name").textContent = shoe.name;
+        document.querySelector("#color").textContent = shoe.color;
+        document.querySelector("#price").textContent = money(shoe.price);
+        document.querySelectorAll("#strip button").forEach((button, i) => button.classList.toggle("on", i === index));
+      }
+      function paint() {
+        strip.innerHTML = "";
+        shoes.forEach((shoe, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.hidden = brand !== "All" && shoe.brand !== brand;
+          button.innerHTML = "<img alt='' src='" + shoe.img + "'>";
+          button.onclick = () => show(index);
+          strip.append(button);
+        });
+        const first = shoes.findIndex((shoe) => brand === "All" || shoe.brand === brand);
+        if (first >= 0) show(first);
+      }
+      book.forEach(([name, from]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = stock.has(name) ? "stock" : "";
+        button.innerHTML = name + "<i>" + (stock.has(name) ? "in stock" : "from " + money(from)) + "</i>";
+        button.onclick = () => {
+          brand = name;
+          document.querySelectorAll("#book button").forEach((item) => item.classList.toggle("on", item === button));
+          if (stock.has(name)) paint();
+        };
+        bookEl.append(button);
+      });
+      document.querySelector("#sizes").innerHTML = ["8", "9", "10", "11", "12"].map((n) =>
+        "<button type='button'" + (n === size ? " class='on'" : "") + ">" + n + "</button>"
+      ).join("");
+      document.querySelector("#sizes").onclick = (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        size = button.textContent;
+        document.querySelectorAll("#sizes button").forEach((item) => item.classList.toggle("on", item === button));
+      };
+      document.querySelector("#add").onclick = () => {
+        bag += 1;
+        const add = document.querySelector("#add");
+        document.querySelector("#bag").textContent = "Bag " + bag;
+        add.textContent = "Added";
+        add.classList.add("added");
+        setTimeout(() => { add.textContent = "Add to bag"; add.classList.remove("added"); }, 700);
+      };
+      paint();
+
+      if (new URLSearchParams(location.search).get("play")) {
+        const cursor = document.querySelector("#cursor");
+        cursor.hidden = false;
+        const move = (el, down) => {
+          const box = el.getBoundingClientRect();
+          cursor.style.left = box.left + box.width / 2 + "px";
+          cursor.style.top = box.top + box.height / 2 + "px";
+          if (down) {
+            cursor.classList.add("down");
+            setTimeout(() => cursor.classList.remove("down"), 160);
+            el.click();
+          }
+        };
+        cursor.style.left = "40px";
+        cursor.style.top = "40px";
+        setTimeout(() => move(strip.children[2]), 700);
+        setTimeout(() => move(strip.children[2], true), 1600);
+        setTimeout(() => move(document.querySelector("#add")), 2600);
+        setTimeout(() => move(document.querySelector("#add"), true), 3400);
+      }
+    </script>
+  </body>
+</html>

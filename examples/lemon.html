@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sunny’s stand</title>
+    <style>
+      :root { color: #3a2a12; background: #fff4c8; font: 17px/1.4 "Iowan Old Style", Palatino, serif; }
+      body { margin: 0; }
+      main { width: min(420px, 100%); margin: auto; padding: 28px 22px 40px; }
+      svg { display: block; width: 120px; margin: 0 auto 8px; }
+      h1 { text-align: center; font-size: 42px; line-height: 0.95; letter-spacing: -0.04em; margin: 0; }
+      .tag { text-align: center; margin: 8px 0 22px; color: #8a5a18; }
+      menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      button, input { font: inherit; }
+      menu button, .send {
+        width: 100%; border: 0; border-radius: 16px; background: #fff; text-align: left;
+        padding: 12px 14px; box-shadow: 0 1px 0 #e6c56a; cursor: pointer;
+      }
+      menu strong { display: block; }
+      menu span { color: #8a5a18; font-size: 14px; }
+      form { display: flex; gap: 8px; margin-top: 18px; }
+      input { flex: 1; border: 0; border-radius: 16px; padding: 12px 14px; background: #fff; }
+      .send { width: auto; background: #f0a202; color: #3a2a12; font-weight: 700; }
+      ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; }
+      li { background: #ffe08a; border-radius: 12px; padding: 8px 12px; }
+      :focus-visible { outline: 3px solid #3a2a12; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 120 90" aria-hidden="true">
+        <ellipse cx="58" cy="50" rx="34" ry="30" fill="#f5c400" />
+        <ellipse cx="58" cy="50" rx="28" ry="24" fill="#ffe14a" />
+        <path d="M58 22c8-14 22-16 26-8-10 2-18 6-26 8z" fill="#7dbb4a" />
+        <circle cx="48" cy="46" r="3" fill="#fff6" />
+      </svg>
+      <h1>Sunny’s stand</h1>
+      <p class="tag">Cold drinks. One coin.</p>
+      <menu>
+        <li><button type="button" data-drink="Lemon"><strong>Lemon</strong><span>Sharp and cold</span></button></li>
+        <li><button type="button" data-drink="Honey lemon"><strong>Honey lemon</strong><span>Soft and sweet</span></button></li>
+        <li><button type="button" data-drink="Pink lemonade"><strong>Pink lemonade</strong><span>For a hot day</span></button></li>
+      </menu>
+      <form>
+        <input name="who" placeholder="Your name" aria-label="Your name" required />
+        <button class="send">Order</button>
+      </form>
+      <ul id="orders"></ul>
+    </main>
+    <script>
+      let drink = "Lemon";
+      document.querySelectorAll("[data-drink]").forEach((button) => {
+        button.onclick = () => {
+          drink = button.dataset.drink;
+          document.querySelectorAll("[data-drink]").forEach((item) => {
+            item.style.background = item === button ? "#fff3b0" : "#fff";
+          });
+        };
+      });
+      document.querySelector("form").onsubmit = (event) => {
+        event.preventDefault();
+        const who = new FormData(event.target).get("who").toString().trim();
+        if (!who) return;
+        const row = document.createElement("li");
+        row.textContent = who + " wants " + drink.toLowerCase();
+        document.querySelector("#orders").prepend(row);
+        event.target.reset();
+      };
+    </script>
+  </body>
+</html>

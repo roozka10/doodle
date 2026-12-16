@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lantern Row</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Outfit:wght@420;560;650&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; overflow: hidden; }
+      body {
+        width: 1280px; height: 720px;
+        font-family: Outfit, sans-serif;
+        color: #3b2414;
+        background:
+          radial-gradient(520px 180px at 20% 0, #ffb15a66, transparent 70%),
+          radial-gradient(420px 160px at 80% 0, #ff6a3c55, transparent 70%),
+          #2a140c;
+      }
+      main { height: 720px; padding: 22px 26px 24px; display: grid; grid-template-rows: auto 1fr; gap: 14px; }
+      header { display: flex; align-items: end; justify-content: space-between; color: #ffe7c4; }
+      h1 { font-family: "Baloo 2", sans-serif; font-size: 54px; line-height: 0.85; margin: 0; }
+      header p { margin: 6px 0 0; color: #ffc98a; }
+      .pill { background: #ffb020; color: #3b2414; border-radius: 999px; padding: 8px 14px; font-weight: 650; }
+      .stage { display: grid; grid-template-columns: 1.55fr 0.7fr; gap: 14px; min-height: 0; }
+      .foods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .dish { border-radius: 22px; overflow: hidden; display: grid; grid-template-rows: 1fr auto; }
+      .dish svg { width: 100%; height: 118%; display: block; margin-top: -6%; }
+      .meta { padding: 12px 14px 14px; background: #fff8ee; }
+      .meta strong { display: block; font-size: 22px; }
+      .meta span { color: #8a5a32; }
+      .price { float: right; font-family: "Baloo 2", sans-serif; font-size: 28px; line-height: 1; }
+      .bun { background: #fff1d6; }
+      .tea { background: #ffe0ea; }
+      .cake { background: #ffe7b0; }
+      .tape { background: #fff6e8; border-radius: 22px; padding: 16px 18px 12px; display: flex; flex-direction: column; }
+      .tape h2 { margin: 0 0 8px; font-family: "Baloo 2", sans-serif; font-size: 28px; }
+      ul { list-style: none; margin: 0; padding: 0; }
+      li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 9px 0; border-top: 1px dashed #e4c9a4; font-size: 16px; }
+      .total { margin-top: auto; display: flex; justify-content: space-between; font-family: "Baloo 2", sans-serif; font-size: 30px; padding-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Lantern Row</h1>
+          <p>Shilin night market · stall 19 · open until midnight</p>
+        </div>
+        <div class="pill">12 orders waiting</div>
+      </header>
+      <div class="stage">
+        <div class="foods">
+          <article class="dish">
+            <svg class="bun" viewBox="0 0 280 320" aria-hidden="true">
+              <ellipse cx="140" cy="230" rx="92" ry="28" fill="#f3d7b0" />
+              <path d="M58 210c10-70 40-120 82-120s72 50 82 120c-40 22-124 22-164 0z" fill="#fffaf3" />
+              <path d="M78 168c18-48 36-62 62-62s44 14 62 62" fill="none" stroke="#f0b429" stroke-width="14" stroke-linecap="round" />
+              <circle cx="112" cy="196" r="12" fill="#e23d3d" />
+              <circle cx="156" cy="188" r="10" fill="#3fbe78" />
+              <ellipse cx="140" cy="248" rx="70" ry="16" fill="#e7c49a" />
+            </svg>
+            <div class="meta"><span class="price">$4</span><strong>Pork bun</strong><span>Steamed, with ginger</span></div>
+          </article>
+          <article class="dish">
+            <svg class="tea" viewBox="0 0 280 320" aria-hidden="true">
+              <rect x="108" y="48" width="64" height="150" rx="22" fill="#ff8fab" />
+              <rect x="118" y="62" width="44" height="124" rx="16" fill="#ffd6e6" />
+              <circle cx="140" cy="214" r="36" fill="#f4a3c2" />
+              <rect x="126" y="28" width="28" height="26" rx="6" fill="#7a4a32" />
+              <circle cx="132" cy="100" r="6" fill="#e23d3d" />
+              <circle cx="154" cy="124" r="5" fill="#e23d3d" />
+              <circle cx="138" cy="146" r="4" fill="#ffb020" />
+              <path d="M172 90c28 8 36 28 20 46" fill="none" stroke="#ff8fab" stroke-width="8" stroke-linecap="round" />
+            </svg>
+            <div class="meta"><span class="price">$3</span><strong>Peach tea</strong><span>Iced, not too sweet</span></div>
+          </article>
+          <article class="dish">
+            <svg class="cake" viewBox="0 0 280 320" aria-hidden="true">
+              <ellipse cx="140" cy="230" rx="96" ry="26" fill="#e7b15a" />
+              <rect x="58" y="168" width="164" height="64" rx="16" fill="#f0c14e" />
+              <rect x="74" y="140" width="132" height="40" rx="12" fill="#fff6e4" />
+              <circle cx="112" cy="158" r="7" fill="#e23d3d" />
+              <circle cx="156" cy="154" r="7" fill="#3fbe78" />
+              <circle cx="186" cy="162" r="6" fill="#e23d3d" />
+              <rect x="132" y="96" width="16" height="46" rx="6" fill="#c46a3a" />
+              <circle cx="140" cy="88" r="14" fill="#ffb020" />
+            </svg>
+            <div class="meta"><span class="price">$5</span><strong>Moon cake</strong><span>Salted egg, one slice</span></div>
+          </article>
+        </div>
+        <aside class="tape">
+          <h2>What sold</h2>
+          <ul>
+            <li><b>Noor</b> pork bun <b>2</b></li>
+            <li><b>Sam</b> peach tea <b>1</b></li>
+            <li><b>Mei</b> moon cake <b>1</b></li>
+            <li><b>Jo</b> pork bun <b>3</b></li>
+            <li><b>Ari</b> peach tea <b>2</b></li>
+            <li><b>Ren</b> moon cake <b>1</b></li>
+            <li><b>Bo</b> pork bun <b>1</b></li>
+          </ul>
+          <div class="total"><span>Tonight</span><span>$52</span></div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

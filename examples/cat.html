@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Miso</title>
+    <style>
+      :root { color: #3a2433; background: #ffe6ef; font: 17px/1.4 Georgia, serif; }
+      body { margin: 0; }
+      main { width: min(420px, 100%); margin: auto; padding: 28px 22px 40px; }
+      svg { display: block; width: 140px; margin: 0 auto 6px; }
+      h1 { text-align: center; font-size: 48px; margin: 0; letter-spacing: -0.04em; }
+      p { text-align: center; margin: 6px 0 20px; color: #8a4d68; }
+      .toys { display: flex; gap: 8px; justify-content: center; }
+      button { font: inherit; border: 0; border-radius: 999px; padding: 10px 14px; background: #fff; cursor: pointer; }
+      button[aria-pressed="true"] { background: #ffb3cc; }
+      h2 { font-size: 16px; letter-spacing: 0; margin: 22px 0 8px; font-weight: 600; }
+      ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      li { background: #fff; border-radius: 12px; padding: 8px 12px; }
+      :focus-visible { outline: 3px solid #3a2433; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 140 110" aria-hidden="true">
+        <path d="M40 48 28 18l22 16M100 48l12-30-22 16" fill="#ffb3cc" />
+        <ellipse cx="70" cy="62" rx="40" ry="32" fill="#fff" />
+        <circle cx="55" cy="58" r="4" fill="#3a2433" />
+        <circle cx="85" cy="58" r="4" fill="#3a2433" />
+        <path d="M70 66c4 6 4 6 0 8-4-2-4-2 0-8z" fill="#ff8fab" />
+        <path d="M48 72c8 4 14 4 22 0M70 72c8 4 14 4 22 0" fill="none" stroke="#ff8fab" stroke-width="2" />
+      </svg>
+      <h1>Miso</h1>
+      <p>A small cat with a long afternoon.</p>
+      <div class="toys" role="group" aria-label="Toys">
+        <button type="button" aria-pressed="true">Yarn</button>
+        <button type="button">Fish</button>
+        <button type="button">Box</button>
+      </div>
+      <h2>Played with today</h2>
+      <ul id="day"><li>Yarn, twice</li></ul>
+    </main>
+    <script>
+      const day = document.querySelector("#day");
+      document.querySelectorAll(".toys button").forEach((button) => {
+        button.onclick = () => {
+          document.querySelectorAll(".toys button").forEach((item) => item.setAttribute("aria-pressed", item === button));
+          const row = document.createElement("li");
+          row.textContent = button.textContent;
+          day.prepend(row);
+        };
+      });
+    </script>
+  </body>
+</html>
