@@ -77,7 +77,15 @@ h1 {
   font-size: 20px;
   letter-spacing: -0.03em;
 }
-.hero .download { margin-top: 22px; }
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 22px;
+}
+.hero .download { margin-top: 0; }
+footer nav { display: flex; gap: 18px; }
 .hero .note {
   margin-top: 12px;
   color: #9b90a6;
