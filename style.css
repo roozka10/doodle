@@ -107,6 +107,26 @@ figure.film iframe {
   display: block;
   pointer-events: none;
 }
+.skip {
+  display: none;
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 41;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #f3c9d4;
+  color: #2a1420;
+  font: inherit;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+}
+.skip:hover { background: #ffd7e2; }
+body.cutscene .skip { display: inline-flex; }
 body.cutscene { overflow: hidden; overscroll-behavior: none; }
 body.cutscene figure.film {
   position: fixed;

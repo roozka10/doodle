@@ -32,6 +32,7 @@
           title="The rooms walking in and building a shoe shop"
           src="reel/reel.html?hold=1"
         ></iframe>
+        <button type="button" class="skip" id="skip">Skip</button>
       </figure>
       <section class="hero" id="get">
         <h1>Clean</h1>
@@ -167,6 +168,8 @@
 
       lock();
 
+      document.querySelector("#skip").addEventListener("click", release);
+
       const stop = (event) => {
         if (!document.body.classList.contains("cutscene")) return;
         event.preventDefault();
@@ -175,6 +178,7 @@
       window.addEventListener("touchmove", stop, { passive: false });
       window.addEventListener("keydown", (event) => {
         if (!document.body.classList.contains("cutscene")) return;
+        if (event.target && event.target.id === "skip") return;
         if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(event.key)) {
           event.preventDefault();
         }
